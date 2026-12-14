@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
         cell.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
         TextView l = text(label, 10, MUTED, true);
         l.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
-        TextView v = text("-", 12, TEXT, true);
+        TextView v = text("-", 11, TEXT, true);
         v.setTypeface(Typeface.MONOSPACE);
         v.setSingleLine(true);
         cell.addView(l); cell.addView(v);
@@ -263,7 +263,9 @@ public class MainActivity extends Activity {
         b.setMinHeight(dp(48));
         b.setPadding(dp(14), dp(8), dp(14), dp(8));
         b.setContentDescription(label);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        LinearLayout.LayoutParams lp = parent != null
+                ? new LinearLayout.LayoutParams(0, -2, 1)
+                : new LinearLayout.LayoutParams(-2, -2);
         lp.setMargins(0, dp(4), dp(8), dp(4));
         b.setLayoutParams(lp);
         b.setOnClickListener(click);

@@ -1,0 +1,1 @@
+{"dependencies":{"@whiskeysockets/baileys":"6.7.24","pino":"9.14.0"},"description":"Bot WhatsApp clean-room untuk project VPSKu","engines":{"node":">=18"},"main":"bot.js","name":"vpsku-bot","private":true,"scripts":{"start":"node bot.js"},"type":"module","version":"0.1.0"}

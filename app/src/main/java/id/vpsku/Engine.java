@@ -243,8 +243,16 @@ public final class Engine {
     }
 
     private static void killTree(Process p) {
+        // Process.descendants baru ada di API 26; pakai refleksi agar aman di minSdk 24.
         try {
-            if (Build.VERSION.SDK_INT >= 26) p.descendants().forEach(ProcessHandle::destroyForcibly);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Object stream = Process.class.getMethod("descendants").invoke(p);
+                stream.getClass().getMethod("forEach", java.util.function.Consumer.class)
+                        .invoke(stream, (java.util.function.Consumer<Object>) handle -> {
+                            try { handle.getClass().getMethod("destroyForcibly").invoke(handle); }
+                            catch (Throwable ignored) {}
+                        });
+            }
         } catch (Throwable ignored) {}
         p.destroyForcibly();
     }
